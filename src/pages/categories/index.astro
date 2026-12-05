@@ -1,0 +1,4 @@
+---
+import Base from '../../layouts/Base.astro'; import {editions,path} from '../../data.js'; const categories=[...new Set(editions.map(e=>e.category))];
+---
+<Base title="Rubriques"><section class="page-head"><span class="eyebrow">EXPLORER SPAAARK</span><h1>LES<br/><em>RUBRIQUES.</em></h1><p>La culture se raconte de plusieurs façons.</p></section><div class="category-grid">{categories.map(c=><section><h2>{c} <span>✳</span></h2>{editions.filter(e=>e.category===c).map(e=><a href={path(`articles/${e.slug}/`)}>#{e.number} · {e.title} ↗</a>)}</section>)}</div></Base>

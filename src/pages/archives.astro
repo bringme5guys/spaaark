@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro'; import {editions,path} from '../data.js';
+---
+<Base title="Archives"><section class="page-head"><span class="eyebrow">TOUTES LES ÉDITIONS</span><h1>LES<br/><em>ARCHIVES.</em></h1><p>Les histoires qui ont fait SPAAARK.</p></section><div class="archive-list">{editions.map(e=><a href={path(`articles/${e.slug}/`)}><span class="archive-number">#{e.number}</span><div><span class="eyebrow">{e.category} · {e.status}</span><h2>{e.title}</h2></div><span class="archive-arrow">↗</span></a>)}</div></Base>

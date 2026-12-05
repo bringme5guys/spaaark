@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro'; import {editions,path} from '../../data.js';
+const articles=import.meta.glob('../../content/articles/*.md', {eager:true});
+export function getStaticPaths(){return editions.map(e=>({params:{slug:e.slug},props:{edition:e}}))}
+const {edition:e}=Astro.props; const post=articles[`../../content/articles/${e.slug}.md`]; const Content=post?.Content;
+---
+<Base title={e.title} description={e.description}><article><div class="article-head"><a class="back" href={path('archives/')}>← Toutes les éditions</a><div class="article-meta">SPAAARK #{e.number} <span>✳</span> {e.category}</div><h1>{e.title}</h1><p>{e.description}</p><div class="article-status">{e.status} · Visuel original manquant</div></div><div class="article-body">{Content ? <><div class="notice"><strong>Note éditoriale</strong><br/>Ce texte provient de la conversation SPAAARK. Sa validation éditoriale, la vérification des faits et le visuel restent à compléter avant diffusion officielle.</div><Content /></> : <div class="notice"><strong>Cette édition attend son texte original.</strong><p>Seul son titre est accessible dans la conversation. Le contenu et les images restent à ajouter après récupération et validation.</p></div>}</div></article></Base>
